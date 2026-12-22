@@ -1,1 +1,84 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ink: #142720;
+  --muted: #758078;
+  --green: #176b52;
+  --green-dark: #10513f;
+  --mint: #e4f3ec;
+  --line: #e6ebe7;
+  --paper: #fbfcfa;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.home-screen { min-height: 100vh; display: grid; align-content: center; justify-items: center; padding: 32px; text-align: center; background: radial-gradient(ellipse at 50% 0%, #e8f4ed 0, transparent 48%), var(--paper); }
+.home-mark { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: var(--green); color: white; font-size: 30px; font-weight: 700; }
+.eyebrow { margin: 20px 0 8px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .18em; }
+.home-screen h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); letter-spacing: -.055em; }
+.home-copy { margin: 14px 0 28px; color: var(--muted); }
+.home-link { display: inline-flex; gap: 12px; align-items: center; border-radius: 12px; padding: 14px 18px; background: var(--green); color: white; font-weight: 700; }
+
+.auth-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(360px, .92fr) 1.08fr; }
+.auth-story { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; padding: 48px clamp(32px, 6vw, 88px); background: #123f32; color: white; }
+.auth-story::before, .auth-story::after { position: absolute; content: ""; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; pointer-events: none; }
+.auth-story::before { width: 520px; height: 520px; right: -235px; bottom: -185px; }
+.auth-story::after { width: 355px; height: 355px; right: -150px; bottom: -105px; }
+.brand { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+.brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #d5efdf; color: #123f32; font-size: 21px; }
+.story-copy { position: relative; z-index: 1; max-width: 490px; margin: 70px 0; }
+.story-kicker { margin: 0 0 18px; color: #add8bf; font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+.story-copy h1 { max-width: 480px; margin: 0; font-size: clamp(42px, 5vw, 64px); line-height: 1.04; letter-spacing: -.06em; }
+.story-copy p:last-child { max-width: 380px; margin-top: 22px; color: #c2d8cb; font-size: 15px; line-height: 1.7; }
+.story-foot { position: relative; z-index: 1; color: #a9c6b5; font-size: 12px; }
+.auth-main { display: grid; place-items: center; padding: 52px 30px; }
+.auth-card { width: min(100%, 420px); }
+.auth-heading { margin: 0; font-size: 34px; letter-spacing: -.045em; }
+.auth-subheading { margin: 10px 0 30px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; margin-bottom: 26px; border: 1px solid var(--line); border-radius: 12px; background: #f4f7f4; }
+.auth-tab { min-height: 42px; border: 0; border-radius: 8px; background: transparent; color: #6b766e; cursor: pointer; font-size: 13px; font-weight: 700; }
+.auth-tab[aria-pressed="true"] { background: white; color: var(--ink); box-shadow: 0 2px 8px rgb(20 39 32 / 8%); }
+.field { display: grid; gap: 8px; margin: 0 0 17px; }
+.field label { color: #38473e; font-size: 12px; font-weight: 700; }
+.field input { width: 100%; height: 48px; border: 1px solid #dce4de; border-radius: 10px; outline: 0; padding: 0 14px; background: white; color: var(--ink); transition: border-color .18s, box-shadow .18s; }
+.field input:focus { border-color: #4b9a77; box-shadow: 0 0 0 3px rgb(75 154 119 / 14%); }
+.field input::placeholder { color: #a1aaa3; }
+.form-error { margin: 0 0 16px; border: 1px solid #f1d0cc; border-radius: 9px; padding: 11px 13px; background: #fff6f4; color: #9a3c30; font-size: 13px; line-height: 1.45; }
+.form-note { margin: -3px 0 17px; border-radius: 9px; padding: 11px 13px; background: #f0f7f2; color: #456653; font-size: 12px; line-height: 1.5; }
+.auth-submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 3px; border: 0; border-radius: 10px; background: var(--green); color: white; cursor: pointer; font-size: 13px; font-weight: 700; transition: background .18s, transform .18s; }
+.auth-submit:hover { background: var(--green-dark); }
+.auth-submit:active { transform: translateY(1px); }
+.auth-submit:disabled { cursor: wait; opacity: .7; }
+.auth-back { display: inline-flex; margin-top: 22px; color: #68756c; font-size: 12px; }
+.auth-back:hover { color: var(--green); }
+.admin-screen { min-height: 100vh; padding: 30px clamp(20px, 6vw, 84px); background: #f7faf7; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; }
+.admin-topbar .brand { color: var(--ink); }
+.admin-signout { border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; background: white; color: #4f5e54; cursor: pointer; font-size: 12px; font-weight: 700; }
+.admin-content { max-width: 1100px; margin: 86px auto 0; }
+.admin-content .eyebrow { margin-top: 0; }
+.admin-content h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.055em; }
+.admin-content p { max-width: 580px; color: var(--muted); line-height: 1.7; }
+.admin-welcome { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: white; }
+
+@media (max-width: 800px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-story { min-height: auto; padding: 26px 24px 34px; }
+  .story-copy { margin: 50px 0 20px; }
+  .story-copy h1 { max-width: 600px; font-size: clamp(38px, 9vw, 56px); }
+  .story-copy p:last-child { margin-bottom: 4px; }
+  .story-foot { display: none; }
+  .auth-main { padding: 38px 24px 48px; }
+}
+
+@media (max-width: 440px) {
+  .auth-story { padding-inline: 20px; }
+  .story-copy { margin-top: 39px; }
+  .story-copy h1 { font-size: 39px; }
+  .auth-main { padding-inline: 20px; }
+}
